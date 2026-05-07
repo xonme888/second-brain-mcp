@@ -13,10 +13,7 @@ case-study/test/
 ├── lv2-mcp-server/, lv3-mcp-client/, lv4-a2a-server/, lv5-orchestrator/
 │   └── 학습 자료 (동결)
 ├── docs/
-│   ├── prd/draft/003-second-brain-orchestrator.md
-│   ├── prd/archive/  (PRD-001/002 보조)
-│   ├── trd/001-mcp-a2a-orchestrator-foundation.md
-│   └── guides/client-server-and-agentcard.md
+│   └── guides/  (학습 가이드 — 한국어 + 영어)
 ├── apps/
 │   ├── shared/              # 공유 토대 (Settings, Logging, Port, A2A/MCP boilerplate, LLM/Embedding 라우터, Neo4j/Obsidian/Chroma 인프라)
 │   └── second_brain/        # 도메인 (엔티티, 어댑터, A2A 서버, MCP Facade, CLI)

@@ -38,3 +38,8 @@ Thumbs.db
 
 # 로그
 *.log
+
+# 내부 설계 문서 (로컬 포트폴리오용 — OSS repo 노이즈 제거)
+# 파일은 본인 디스크에 보존, git 추적만 해제. docs/guides/ 는 학습 자료라 유지.
+docs/prd/
+docs/trd/

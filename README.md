@@ -3,7 +3,7 @@
 > A reference implementation for **MCP + A2A** based knowledge systems in Python.
 > Build your own self-hosted Second Brain — or just learn how MCP and A2A fit together.
 
-[한국어 README](./README.ko.md) · [Architecture (TRD)](./docs/trd/001-mcp-a2a-orchestrator-foundation.md) · [Product spec (PRD)](./docs/prd/draft/003-second-brain-orchestrator.md)
+[한국어 README](./README.ko.md) · [Learning guides](./docs/guides/) · [Lv2~Lv5 walkthroughs](#learning-path)
 
 ---
 
@@ -69,7 +69,7 @@ Three stories are happening at once:
 
 1. **MCP wraps A2A** — Claude Code sees normal MCP tools (`capture_text`, `recall_today`, etc.) but each one bridges to an A2A `message/send` call. This is the closing piece of the lv2~lv5 progression: lv4 was *A2A wraps MCP*, this facade is *MCP wraps A2A*.
 2. **Sensitivity routing** — every LLM/embedding request carries `sensitivity: public | private`. The router never lets `private` reach an external API. This is enforced by tests (zero external HTTP calls assertion).
-3. **Same skeleton, different domain** — there are two archived PRDs (refund customer service, newcomer church onboarding) showing the same MCP+A2A pattern in unrelated domains. This is the codebase's portfolio claim: the architecture generalizes.
+3. **Same skeleton, different domain** — the same MCP+A2A pattern was prototyped on two other domains (refund customer service, church newcomer onboarding) before this one. The architecture generalizes — Second Brain is just the active implementation.
 
 ## Quick start
 
@@ -146,10 +146,7 @@ second-brain-mcp/
 │   ├── shared/             # reusable foundation (Settings, Ports, A2A/MCP boilerplate, LLM/Embedding routers, Neo4j/Chroma/Obsidian adapters)
 │   └── second_brain/       # the actual Second Brain domain (entities, services, A2A servers, MCP facade, CLI)
 ├── docs/
-│   ├── prd/draft/003-...   # active product spec (Second Brain)
-│   ├── prd/archive/        # 001 (refund CS), 002 (church onboarding) — kept as proof the same architecture applies to other domains
-│   ├── trd/001-...         # technical design — Hexagonal layout, Port catalog, boilerplate, dependencies
-│   └── guides/             # learning docs: client/server intuition, asyncio event-loop pitfalls
+│   └── guides/             # learning docs: client/server intuition, asyncio event-loop pitfalls (Korean + English)
 ├── docker-compose.yml      # Neo4j + Ollama
 ├── env.example             # all environment variables (copy to .env)
 └── README.ko.md            # 한국어 README (mirrors this file)

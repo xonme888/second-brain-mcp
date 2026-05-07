@@ -32,12 +32,12 @@ These conventions are non-negotiable in this codebase. Patches that ignore them 
 
 ## Project structure
 
-Quick map (more in [`docs/trd/001-mcp-a2a-orchestrator-foundation.md`](./docs/trd/001-mcp-a2a-orchestrator-foundation.md)):
+Quick map:
 
 - `lv2-mcp-server/` ~ `lv5-orchestrator/` — frozen learning material. Don't change these.
 - `apps/shared/` — reusable foundation (Settings, Ports, A2A/MCP boilerplate, LLM/Embedding routers, real adapters).
 - `apps/second_brain/` — the Second Brain domain (entities, services, A2A servers, MCP facade, CLI).
-- `docs/` — PRD / TRD / guides.
+- `docs/guides/` — learning guides (Korean + English).
 
 ## Pull request flow
 
