@@ -106,8 +106,12 @@ async def compose_services(
         obsidian: ObsidianExporterPort = NoopObsidianAdapter()
     else:
         # real 모드 — 진짜 어댑터 조립
-        # 외부 LLM / 임베딩 모두 OpenAI 한 곳으로 통일 (사용자 선택). Anthropic
-        # 어댑터는 코드만 두고 사용 안 함 — 후속에 갈아끼우면 됨.
+        # 기본 외부 프로바이더는 OpenAI 한 곳 (LLM + 임베딩 같은 키로 처리, 단순함).
+        # Anthropic 도 alternative 로 사용 가능 — `shared.infra_llm.AnthropicLLMClient`
+        # 가 같은 ExternalLLMClientPort 를 만족하므로, 아래 OpenAILLMClient(...) 자리를
+        # AnthropicLLMClient(api_key=AnthropicSettings().api_key, ...) 로 교체만 하면
+        # 끝. 임베딩 자체는 Anthropic 이 제공하지 않아 OpenAIEmbedder 또는
+        # OllamaEmbedder 와 조합 필요.
         openai_llm_settings = OpenAILLMSettings()
         openai_emb_settings = OpenAIEmbeddingSettings()
         ollama_settings = OllamaSettings()
