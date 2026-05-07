@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          # 워크스페이스의 lockfile 을 그대로 재현
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Sync workspace
+        run: uv sync --all-extras
+
+      # 두 워크스페이스 멤버를 각각 테스트.
+      # 모든 테스트는 외부 서비스 없이 동작 (httpx MockTransport, in-memory,
+      # FastAPI TestClient). Neo4j / Ollama / OpenAI 미가용 환경에서도 통과.
+      - name: Run apps/shared tests
+        run: uv run --directory apps/shared --extra test pytest -v
+
+      - name: Run apps/second_brain tests
+        run: uv run --directory apps/second_brain --extra test pytest -v
