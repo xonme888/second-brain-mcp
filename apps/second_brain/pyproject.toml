@@ -1,0 +1,36 @@
+[project]
+name = "second-brain"
+version = "0.1.0"
+description = "세컨드 브레인 — 휘발되는 학습을 자동으로 누적·연결·회상하는 MCP+A2A 오케스트레이터."
+requires-python = ">=3.11"
+dependencies = [
+    "shared",
+    "trafilatura>=1.12",
+    "yt-dlp>=2025.1.15",
+    "httpx>=0.27",
+    "click>=8.1",
+]
+
+[project.scripts]
+sb = "second_brain.cli:main"
+
+[tool.uv.sources]
+shared = { workspace = true }
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/second_brain"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-v --tb=short"
