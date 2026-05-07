@@ -1,0 +1,34 @@
+[project]
+name = "shared"
+version = "0.1.0"
+description = "MCP+A2A 오케스트레이터의 공유 토대 — Settings, 로깅, Port Protocol, MCP/A2A boilerplate, LLM 라우팅 등 모든 도메인에서 재사용되는 인프라."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "structlog>=24.1",
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "mcp[cli]>=1.2",
+    "neo4j>=5.20",
+    "chromadb>=0.5",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shared"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+# 한글 테스트명이 깨지지 않도록 출력 인코딩을 명시
+addopts = "-v --tb=short"
