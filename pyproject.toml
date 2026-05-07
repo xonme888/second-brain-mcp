@@ -1,0 +1,10 @@
+[project]
+name = "case-study-test"
+version = "0.1.0"
+description = "MCP + A2A 오케스트레이터 학습/포트폴리오 프로젝트 (Lv2~Lv5 학습 단계 + apps/* 실전 단계)"
+requires-python = ">=3.11"
+
+[tool.uv.workspace]
+# 학습 단계(lv2~lv5)는 워크스페이스 멤버로 포함하지 않는다 — 동결된 학습 자료
+# apps/* 만 신규 실전 단계로 워크스페이스 관리
+members = ["apps/*"]

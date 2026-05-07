@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+
+# uv / venv
+.venv/
+
+# Test / cache
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 로컬 데이터 (Docker / Chroma 영속 디렉토리 — 사용자별)
+.docker-data/
+.secondbrain-data/
+
+# 환경변수 (API 키 포함)
+.env
+.env.local
+.env.*.local
+
+# Claude Code 로컬 설정
+.claude/
+
+# 로그
+*.log

@@ -1,0 +1,67 @@
+# 세컨드 브레인 — 로컬 인프라
+#
+# 두 개의 서비스만 띄운다:
+# - neo4j: 지식 그래프 마스터 저장소 (typed edges + Cypher)
+# - ollama: 로컬 LLM 과 로컬 임베딩 (private 콘텐츠 라우팅 대상)
+#
+# 시작:
+#   docker compose up -d
+#   docker compose exec ollama ollama pull llama3.2:3b
+#   docker compose exec ollama ollama pull mxbai-embed-large
+#
+# 종료:
+#   docker compose down
+#
+# 데이터 영속:
+#   ./.docker-data/{neo4j,ollama} 에 보존된다. 깔끔히 지우려면 그 폴더만 삭제.
+
+services:
+  neo4j:
+    image: neo4j:5.20-community
+    container_name: secondbrain-neo4j
+    ports:
+      - "7474:7474"   # Browser (HTTP)
+      - "7687:7687"   # Bolt (driver)
+    environment:
+      # 인증 — 운영에선 강력한 비밀번호로 교체. 로컬 단일 사용자 가정.
+      NEO4J_AUTH: "neo4j/secondbrain-local-only"
+      # 메모리 — 로컬 데스크탑 가정. 본인 머신에 맞게 조정.
+      NEO4J_server_memory_pagecache_size: "512m"
+      NEO4J_server_memory_heap_initial__size: "512m"
+      NEO4J_server_memory_heap_max__size: "1G"
+      # APOC 같은 플러그인은 일단 비활성 — 본 단계에선 표준 Cypher 만 사용
+    volumes:
+      - ./.docker-data/neo4j/data:/data
+      - ./.docker-data/neo4j/logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://localhost:7474 > /dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: secondbrain-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./.docker-data/ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    # GPU 가속을 쓰려면 아래 주석 해제 (NVIDIA Container Toolkit 필요)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+# 한 줄로 데이터 영속 디렉토리를 관리한다 — host bind mount 라 백업/이동 용이
